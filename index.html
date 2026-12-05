@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<title>VIBEDATE — приглашение на свидание</title>
+<style>
+:root{--bg:#090711;--panel:#151020;--pink:#ff4fa3;--violet:#9b6cff;--muted:#b7abc8;--line:#342544}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#35143d 0,transparent 42%),radial-gradient(ellipse at 100% 30%,#211348 0,transparent 38%),var(--bg);color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.logo{font-weight:900;letter-spacing:2px;font-size:21px}.logo span{color:var(--pink)}.tag{font-size:11px;color:#e5b7d3;border:1px solid #74406b;padding:7px 10px;border-radius:99px}
+.hero{text-align:center;padding:18px 4px 28px}.eyebrow{color:#ff8bc3;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(34px,10vw,58px);line-height:1.02;margin:14px 0;background:linear-gradient(90deg,#fff,#ff8ac5,#b69aff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.6;max-width:520px;margin:0 auto}
+.panel{background:linear-gradient(145deg,rgba(30,21,43,.96),rgba(17,13,28,.96));border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 12px 40px #0005}.panel h2{margin:0 0 16px;font-size:20px}.field{display:block;margin:13px 0}.field span{display:block;color:#d8cce4;font-size:13px;margin:0 0 7px}.field input,.field textarea,.field select{width:100%;border:1px solid #493456;border-radius:13px;background:#0d0a16;color:#fff;padding:14px;font:inherit;outline:none}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff4fa322}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice{border:1px solid #493456;background:#100c19;color:#fff;border-radius:14px;padding:13px 8px;text-align:center;cursor:pointer}.choice b{display:block;font-size:18px}.choice small{color:var(--muted);font-size:11px}.choice.active{border-color:var(--pink);background:#36172f;box-shadow:0 0 18px #ff4fa333}
+.btn{width:100%;border:0;border-radius:15px;padding:16px 18px;background:linear-gradient(100deg,var(--pink),var(--violet));color:white;font-weight:800;font-size:16px;box-shadow:0 8px 26px #a33b9c44;cursor:pointer}.sub{color:var(--muted);font-size:12px;line-height:1.5;text-align:center;margin:12px 0 0}
+.preview{border:1px solid #673c6b;border-radius:18px;padding:22px;text-align:center;background:radial-gradient(circle at 50% 0,#54234c,#21142e 65%,#110d1b)}.heart{font-size:38px;filter:drop-shadow(0 0 12px #ff5ba9)}.preview h3{font-size:25px;margin:10px 0}.preview p{color:#f0d9eb;line-height:1.55}.linkbox{display:none;overflow-wrap:anywhere;background:#0b0912;border:1px dashed #8b5a9d;border-radius:12px;padding:12px;margin-top:12px;color:#ffc1df;font-size:13px}
+footer{text-align:center;color:#887b96;font-size:11px;padding:20px 0}
+@media(min-width:650px){.wrap{padding-top:36px}.panel{padding:26px}.hero{padding:32px 0 42px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="logo">VIBE<span>DATE</span></div><div class="tag">LOVE • NEON • DATE</div></header>
+<section class="hero"><div class="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div><h1>Сделай приглашение,<br>которое запомнят</h1><p>Создай красивое приглашение на свидание — с атмосферой, деталями и маленьким сюрпризом.</p></section>
+<section class="panel"><h2>1. Заполни приглашение</h2>
+<label class="field"><span>Как зовут того, кого приглашаешь?</span><input id="to" placeholder="Например, Алина"></label>
+<label class="field"><span>От кого приглашение?</span><input id="from" placeholder="Твоё имя"></label>
+<label class="field"><span>Куда приглашаешь?</span><input id="place" placeholder="Например, на вечернюю прогулку"></label>
+<label class="field"><span>Текст приглашения</span><textarea id="message">Я хочу провести этот вечер именно с тобой. Ты пойдёшь со мной на свидание?</textarea></label>
+<label class="field"><span>Выбери атмосферу</span><select id="theme"><option value="neon">Неоновая романтика</option><option value="night">Ночная история</option><option value="gold">Золотой вечер</option></select></label>
+</section>
+<section class="panel"><h2>2. Выбери вариант</h2><div class="grid" id="plans">
+<button class="choice active" data-plan="50"><b>50 ₽</b><small>Лаконично</small></button>
+<button class="choice" data-plan="100"><b>100 ₽</b><small>С эффектами</small></button>
+<button class="choice" data-plan="200"><b>200 ₽</b><small>Максимум</small></button>
+</div><p class="sub">Это демонстрация конструктора. Оплата пока не подключена.</p></section>
+<section class="panel"><h2>3. Предпросмотр</h2><div class="preview" id="preview"><div class="heart">♥</div><div class="eyebrow">У ТЕБЯ ЕСТЬ ПРИГЛАШЕНИЕ</div><h3 id="pvtitle">Алина, пойдёшь со мной?</h3><p id="pvmessage">Я хочу провести этот вечер именно с тобой. Ты пойдёшь со мной на свидание?</p><p id="pvplace">✦ На вечернюю прогулку ✦</p><small id="pvfrom">С теплом, Твоё имя</small></div>
+<button class="btn" style="margin-top:16px" id="create">Создать демо-приглашение</button><div class="linkbox" id="result"></div><p class="sub">Сейчас кнопка создаёт демонстрационный текст на этом устройстве. Для настоящих ссылок, аккаунтов и оплаты нужно опубликовать серверную версию.</p></section>
+<footer>VIBEDATE · Создавай моменты, которые хочется помнить</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let plan="50";
+function update(){const to=$("to").value.trim()||"Тебя";const from=$("from").value.trim()||"Кто-то особенный";const place=$("place").value.trim()||"Сюрприз";$("pvtitle").textContent=to+", пойдёшь со мной?";$("pvmessage").textContent=$("message").value||"Я хочу провести этот вечер именно с тобой."; $("pvplace").textContent="✦ "+place+" ✦";$("pvfrom").textContent="С теплом, "+from;const t=$("theme").value;$("preview").style.background=t==="night"?"radial-gradient(circle at 50% 0,#26345e,#21142e 65%,#110d1b)":t==="gold"?"radial-gradient(circle at 50% 0,#66502a,#302018 65%,#110d1b)":"radial-gradient(circle at 50% 0,#54234c,#21142e 65%,#110d1b)"}
+["to","from","place","message","theme"].forEach(id=>$(id).addEventListener("input",update));$("plans").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;plan=b.dataset.plan;document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("active",x===b))});
+$("create").addEventListener("click",()=>{update();const payload={to:$("to").value,from:$("from").value,place:$("place").value,message:$("message").value,theme:$("theme").value,plan};const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));$("result").style.display="block";$("result").textContent="ДЕМО · Тариф "+plan+" ₽ · "+location.href.split("#")[0]+"#invite="+encoded;});
+update();
+</script></body></html>
